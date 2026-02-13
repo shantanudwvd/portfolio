@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #e8eaed;
+  --foreground: #2c323d;
+  --surface: #ffffff;
+  --surface-elevated: #f8f9fa;
+  --border: #dadce0;
+  --accent: #56b6c2;
+  --accent-green: #98c379;
+  --accent-yellow: #e5c07b;
+  --accent-red: #e06c75;
+}
+
+.dark {
+  --background: #282c34;
+  --foreground: #abb2bf;
+  --surface: #2c323d;
+  --surface-elevated: #353b45;
+  --border: #3e4451;
+  --accent: #56b6c2;
+  --accent-green: #98c379;
+  --accent-yellow: #e5c07b;
+  --accent-red: #e06c75;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-green: var(--accent-green);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-red: var(--accent-red);
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Smooth scroll for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Subtle gradient animation for hero background */
+@keyframes gradient-shift {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.hero-gradient-pulse {
+  animation: gradient-shift 6s ease-in-out infinite;
+}
+
+.hero-grid {
+  background-image: linear-gradient(rgba(86, 182, 194, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(86, 182, 194, 0.15) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .hero-grid {
+  background-image: linear-gradient(rgba(86, 182, 194, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(86, 182, 194, 0.12) 1px, transparent 1px);
+}
+
+/* Subtle glow on hero terminal in dark mode */
+.dark .hero-terminal-box {
+  box-shadow: 0 0 30px -8px rgba(86, 182, 194, 0.06);
+}
+
+/* Section backgrounds for visual depth */
+.section-projects {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(86, 182, 194, 0.03) 30%,
+    rgba(86, 182, 194, 0.05) 50%,
+    rgba(86, 182, 194, 0.03) 70%,
+    transparent 100%
+  );
+}
+
+.section-projects::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(86, 182, 194, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(86, 182, 194, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.dark .section-projects {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(86, 182, 194, 0.05) 30%,
+    rgba(86, 182, 194, 0.08) 50%,
+    rgba(86, 182, 194, 0.05) 70%,
+    transparent 100%
+  );
+}
+
+.dark .section-projects::before {
+  background-image: linear-gradient(rgba(86, 182, 194, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(86, 182, 194, 0.08) 1px, transparent 1px);
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gradient-pulse {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }
